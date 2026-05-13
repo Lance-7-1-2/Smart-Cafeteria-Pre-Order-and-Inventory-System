@@ -1,0 +1,50 @@
+version: "3.9"
+
+# ═══════════════════════════════════════════════════════════════════════════
+# docker-compose.yml — GU Smart Cafeteria System
+#
+# Usage:
+#   docker-compose up --build        # build image and start container
+#   docker-compose up -d             # run in background (detached)
+#   docker-compose logs -f           # stream logs
+#   docker-compose down              # stop and remove container
+# ═══════════════════════════════════════════════════════════════════════════
+
+services:
+  gu-cafeteria:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gu-smart-cafeteria
+    image: gu-smart-cafeteria:1.0.0
+
+    # Restart policy — restart unless manually stopped
+    restart: unless-stopped
+
+    # Environment variables (extend for DB config, API keys in production)
+    environment:
+      - APP_ENV=prototype
+      - APP_VERSION=1.0.0
+      - UNIVERSITY=Greenfield University
+
+    # Port mapping: host:container (for future REST API)
+    ports:
+      - "8080:8080"
+
+    # Persist any output files written by the application
+    volumes:
+      - cafeteria-data:/app/data
+      - cafeteria-logs:/app/logs
+
+    # Resource limits (good practice for shared university servers)
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+volumes:
+  cafeteria-data:
+    driver: local
+  cafeteria-logs:
+    driver: local
