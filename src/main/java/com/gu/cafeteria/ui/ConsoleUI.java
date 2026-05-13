@@ -116,7 +116,7 @@ public class ConsoleUI {
         int qty = Integer.parseInt(scanner.nextLine().trim());
         order.addItem(new OrderItem(item, qty));
         System.out.printf("  Added: %dx %s%n", qty, item.getName());
-      } catch (NumberFormatException | IllegalArgumentException e) {
+      } catch (IllegalArgumentException e) {
         System.out.println("  Invalid quantity.");
       }
     }
