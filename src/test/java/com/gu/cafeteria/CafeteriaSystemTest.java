@@ -12,6 +12,7 @@ import com.gu.cafeteria.patterns.singleton.InventoryManager;
 import com.gu.cafeteria.patterns.strategy.CardPayment;
 import com.gu.cafeteria.patterns.strategy.CashPayment;
 import com.gu.cafeteria.patterns.strategy.MobileMoneyPayment;
+import com.gu.cafeteria.persistence.DataStore;
 import com.gu.cafeteria.services.MenuService;
 import com.gu.cafeteria.services.OrderService;
 import com.gu.cafeteria.services.ReportService;
@@ -41,11 +42,13 @@ class CafeteriaSystemTest {
   @BeforeEach
   void setUp() {
     menuService   = new MenuService();
-    reportService = new ReportService();
+    // Use a no-op DataStore for tests — writes to data/ but tests don't depend on it
+    DataStore dataStore = new DataStore();
+    reportService = new ReportService(dataStore);
     notifier      = new OrderNotifier();
     notifier.addObserver(new KitchenDisplay());
     notifier.addObserver(new CustomerNotification());
-    orderService  = new OrderService(notifier);
+    orderService  = new OrderService(notifier, dataStore, menuService);
   }
 
   // ══════════════════════════════════════════════════════════════════════════
