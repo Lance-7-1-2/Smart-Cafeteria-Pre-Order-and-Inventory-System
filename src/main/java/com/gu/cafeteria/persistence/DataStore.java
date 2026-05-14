@@ -33,18 +33,27 @@ import java.util.Map;
  */
 public class DataStore {
 
-  static final String DATA_DIR    = "data";
-  static final String ORDERS_FILE = DATA_DIR + "/orders.csv";
-  static final String SALES_FILE  = DATA_DIR + "/sales.csv";
+  private final String dataDir;
+  private final String ordersFile;
+  private final String salesFile;
 
   // Pipe separator avoids conflicts with commas in item names
   private static final String SEP       = "|";
   private static final String ITEM_SEP  = ";";
   private static final String FIELD_SEP = ":";
 
+  /** Creates a DataStore using the default {@code data/} directory. */
   public DataStore() {
+    this("data");
+  }
+
+  /** Creates a DataStore using a custom directory — useful for testing. */
+  public DataStore(String dataDir) {
+    this.dataDir    = dataDir;
+    this.ordersFile = dataDir + "/orders.csv";
+    this.salesFile  = dataDir + "/sales.csv";
     try {
-      Files.createDirectories(Paths.get(DATA_DIR));
+      Files.createDirectories(Paths.get(dataDir));
     } catch (IOException e) {
       System.err.println("[DATASTORE] Could not create data directory: " + e.getMessage());
     }
@@ -54,7 +63,7 @@ public class DataStore {
 
   /** Appends a single new order to orders.csv. */
   public void saveOrder(Order order) {
-    try (PrintWriter pw = new PrintWriter(new FileWriter(ORDERS_FILE, true))) {
+    try (PrintWriter pw = new PrintWriter(new FileWriter(ordersFile, true))) {
       pw.println(orderToCsv(order));
     } catch (IOException e) {
       System.err.println("[DATASTORE] Failed to save order: " + e.getMessage());
@@ -63,7 +72,7 @@ public class DataStore {
 
   /** Rewrites orders.csv with the full current order map (called on status/payment change). */
   public void saveAllOrders(Map<String, Order> orders) {
-    try (PrintWriter pw = new PrintWriter(new FileWriter(ORDERS_FILE, false))) {
+    try (PrintWriter pw = new PrintWriter(new FileWriter(ordersFile, false))) {
       for (Order o : orders.values()) {
         pw.println(orderToCsv(o));
       }
@@ -75,7 +84,7 @@ public class DataStore {
   /** Loads all orders from orders.csv into a map keyed by orderId. */
   public Map<String, Order> loadOrders(MenuService menuService) {
     Map<String, Order> map = new LinkedHashMap<>();
-    File f = new File(ORDERS_FILE);
+    File f = new File(ordersFile);
     if (!f.exists()) return map;
     try (BufferedReader br = new BufferedReader(new FileReader(f))) {
       String line;
@@ -95,7 +104,7 @@ public class DataStore {
 
   /** Appends a single sales record to sales.csv. */
   public void saveSalesRecord(SalesRecord record) {
-    try (PrintWriter pw = new PrintWriter(new FileWriter(SALES_FILE, true))) {
+    try (PrintWriter pw = new PrintWriter(new FileWriter(salesFile, true))) {
       pw.println(record.getOrderId() + SEP
           + record.getCustomerId() + SEP
           + record.getAmount() + SEP
@@ -108,7 +117,7 @@ public class DataStore {
   /** Loads all sales records from sales.csv. */
   public List<SalesRecord> loadSalesRecords() {
     List<SalesRecord> list = new ArrayList<>();
-    File f = new File(SALES_FILE);
+    File f = new File(salesFile);
     if (!f.exists()) return list;
     try (BufferedReader br = new BufferedReader(new FileReader(f))) {
       String line;

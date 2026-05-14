@@ -42,8 +42,8 @@ class CafeteriaSystemTest {
   @BeforeEach
   void setUp() {
     menuService   = new MenuService();
-    // Use a no-op DataStore for tests — writes to data/ but tests don't depend on it
-    DataStore dataStore = new DataStore();
+    // Use a temp DataStore per test so saved data on disk never bleeds between tests
+    DataStore dataStore = new DataStore(System.getProperty("java.io.tmpdir") + "/gu_test_" + System.nanoTime());
     reportService = new ReportService(dataStore);
     notifier      = new OrderNotifier();
     notifier.addObserver(new KitchenDisplay());
