@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GU Smart Cafeteria</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <i class="fas fa-utensils"></i>
+    <span>GU Smart Cafeteria</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPanel('customer')">
+      <i class="fas fa-user"></i> Customer
+    </button>
+    <button class="nav-btn" onclick="showPanel('kitchen')">
+      <i class="fas fa-fire-burner"></i> Kitchen
+    </button>
+    <button class="nav-btn" onclick="showPanel('admin')">
+      <i class="fas fa-chart-bar"></i> Admin
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────────────────────── -->
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <h1><i class="fas fa-utensils"></i> Greenfield University</h1>
+    <p>Smart Cafeteria Pre-Order &amp; Inventory System</p>
+    <p class="hero-sub">Order ahead. Skip the queue. Enjoy your meal.</p>
+    <button class="btn btn-primary btn-lg" onclick="showPanel('customer')">
+      <i class="fas fa-shopping-cart"></i> Order Now
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     CUSTOMER PANEL
+     ══════════════════════════════════════════════════════════════════════ -->
+<div id="panel-customer" class="panel hidden">
+  <div class="container">
+    <h2 class="panel-title"><i class="fas fa-user"></i> Customer Panel</h2>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('menu-tab','customer')">
+        <i class="fas fa-book-open"></i> Menu
+      </button>
+      <button class="tab-btn" onclick="showTab('order-tab','customer')">
+        <i class="fas fa-plus-circle"></i> Place Order
+      </button>
+      <button class="tab-btn" onclick="showTab('pay-tab','customer')">
+        <i class="fas fa-credit-card"></i> Pay
+      </button>
+      <button class="tab-btn" onclick="showTab('track-tab','customer')">
+        <i class="fas fa-search"></i> Track Order
+      </button>
+    </div>
+
+    <!-- Menu Tab -->
+    <div id="menu-tab" class="tab-content active">
+      <div id="menu-container" class="menu-grid"></div>
+    </div>
+
+    <!-- Place Order Tab -->
+    <div id="order-tab" class="tab-content">
+      <div class="form-card">
+        <h3><i class="fas fa-plus-circle"></i> Place a Pre-Order</h3>
+        <div class="form-group">
+          <label>Student / Staff ID</label>
+          <input type="text" id="customerId" placeholder="e.g. STU-001" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="orderType" class="form-input">
+            <option value="DINE_IN">Dine-In</option>
+            <option value="TAKEAWAY">Takeaway</option>
+            <option value="ONLINE">Online</option>
+          </select>
+        </div>
+        <h4 style="margin:1rem 0 0.5rem">Select Items</h4>
+        <div id="order-menu-grid" class="menu-grid small"></div>
+        <div id="cart" class="cart">
+          <h4><i class="fas fa-shopping-cart"></i> Cart</h4>
+          <div id="cart-items"></div>
+          <div class="cart-total">Total: <strong id="cart-total">GHS 0.00</strong></div>
+        </div>
+        <button class="btn btn-primary" onclick="placeOrder()">
+          <i class="fas fa-paper-plane"></i> Place Order
+        </button>
+        <div id="order-result" class="result-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- Pay Tab -->
+    <div id="pay-tab" class="tab-content">
+      <div class="form-card">
+        <h3><i class="fas fa-credit-card"></i> Pay for Order</h3>
+        <div class="form-group">
+          <label>Order ID</label>
+          <input type="text" id="payOrderId" placeholder="e.g. DI-20260514-1003" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="payMethod" class="form-input" onchange="togglePayFields()">
+            <option value="CASH">Cash</option>
+            <option value="MOBILE_MONEY">Mobile Money</option>
+            <option value="CARD">Card</option>
+          </select>
+        </div>
+        <div id="cash-field" class="form-group">
+          <label>Amount Tendered (GHS)</label>
+          <input type="number" id="cashAmount" placeholder="e.g. 50.00" class="form-input" step="0.01"/>
+        </div>
+        <div id="phone-field" class="form-group hidden">
+          <label>Mobile Money Phone Number</label>
+          <input type="text" id="phoneNumber" placeholder="e.g. 0244001001" class="form-input"/>
+        </div>
+        <button class="btn btn-success" onclick="payOrder()">
+          <i class="fas fa-check-circle"></i> Confirm Payment
+        </button>
+        <div id="pay-result" class="result-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- Track Tab -->
+    <div id="track-tab" class="tab-content">
+      <div class="form-card">
+        <h3><i class="fas fa-search"></i> Track Your Order</h3>
+        <div class="form-group">
+          <label>Order ID</label>
+          <input type="text" id="trackOrderId" placeholder="e.g. DI-20260514-1003" class="form-input"/>
+        </div>
+        <button class="btn btn-primary" onclick="trackOrder()">
+          <i class="fas fa-search"></i> Track
+        </button>
+        <div id="track-result" class="hidden">
+          <div class="order-card" id="track-card"></div>
+          <div class="status-timeline" id="status-timeline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     KITCHEN PANEL
+     ══════════════════════════════════════════════════════════════════════ -->
+<div id="panel-kitchen" class="panel hidden">
+  <div class="container">
+    <h2 class="panel-title"><i class="fas fa-fire-burner"></i> Kitchen Panel</h2>
+    <div class="kitchen-header">
+      <button class="btn btn-primary" onclick="loadKitchenOrders()">
+        <i class="fas fa-sync"></i> Refresh Orders
+      </button>
+    </div>
+    <div id="kitchen-orders" class="kitchen-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     ADMIN PANEL
+     ══════════════════════════════════════════════════════════════════════ -->
+<div id="panel-admin" class="panel hidden">
+  <div class="container">
+    <h2 class="panel-title"><i class="fas fa-chart-bar"></i> Admin Panel</h2>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('inventory-tab','admin'); loadInventory()">
+        <i class="fas fa-boxes"></i> Inventory
+      </button>
+      <button class="tab-btn" onclick="showTab('sales-tab','admin'); loadSales()">
+        <i class="fas fa-chart-line"></i> Sales Report
+      </button>
+    </div>
+
+    <!-- Inventory Tab -->
+    <div id="inventory-tab" class="tab-content active">
+      <div id="inventory-container"></div>
+    </div>
+
+    <!-- Sales Tab -->
+    <div id="sales-tab" class="tab-content">
+      <div id="sales-summary" class="stats-grid"></div>
+      <div id="sales-table-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST NOTIFICATION ─────────────────────────────────────────────── -->
+<div id="toast" class="toast hidden"></div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
