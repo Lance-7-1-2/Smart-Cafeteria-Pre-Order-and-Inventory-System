@@ -1,6 +1,6 @@
 # GU Smart Cafeteria Pre-Order & Inventory System
 
-**Greenfield University (GU) Smart Cafeteria System** — A Java-based application that digitizes cafeteria operations, enabling students and staff to pre-order meals, manage inventory, process payments, and generate sales reports.
+**Greenfield University (GU) Smart Cafeteria System** — A Spring Boot web application that digitizes cafeteria operations. Students and staff can browse the daily menu, place pre-orders, pay online, and track their order status in real time. Kitchen staff manage the order queue through a live dashboard, and admins monitor inventory and sales reports — all from a browser.
 
 ---
 
@@ -10,21 +10,21 @@
 - [Features](#features)
 - [System Requirements](#system-requirements)
 - [Installation & Setup](#installation--setup)
-- [Running the Application](#running-the-application)
-- [Using the Application](#using-the-application)
+- [Running the Web App](#running-the-web-app)
+- [Using the Web App](#using-the-web-app)
 - [Docker Deployment](#docker-deployment)
 - [Testing](#testing)
 - [Project Structure](#project-structure)
 - [Design Patterns](#design-patterns)
 - [Data Persistence](#data-persistence)
 - [Version Control](#version-control)
-- [License](#license)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
 ## 🎯 Overview
 
-Greenfield University is a mid-sized private university with 5,000 students and staff. The main cafeteria serves over 1,200 meals daily during peak hours. Previously, all orders were taken manually at the counter, and inventory was managed on paper or spreadsheets. This led to:
+Greenfield University is a mid-sized private university with 5,000 students and staff. The main cafeteria serves over 1,200 meals daily during peak hours. Previously, all orders were taken manually at the counter and inventory was managed on paper. This led to:
 
 - Long queues during peak hours
 - Food waste due to over-production
@@ -32,257 +32,260 @@ Greenfield University is a mid-sized private university with 5,000 students and 
 - No way for students to pre-order meals in advance
 - Lack of real-time sales and inventory data for management
 
-This system solves these problems by digitizing the entire cafeteria workflow.
+This system solves all of these problems by digitizing the entire cafeteria workflow through a web interface.
 
 ---
 
 ## ✨ Features
 
 ### Customer Features
-- Browse daily menu with prices
-- Place pre-orders (Dine-In, Takeaway, Online)
-- Track order status in real-time
-- Multiple payment methods (Cash, Mobile Money, Card)
-- Order history persistence
+- Browse the full menu grouped by category with prices
+- Place pre-orders (Dine-In, Takeaway, Online) with a shopping cart
+- Track order status in real time with a visual progress timeline
+- Pay using Cash, Mobile Money, or Card
 
 ### Kitchen Features
-- View all pending orders
-- Confirm, prepare, and mark orders as ready
-- Cancel orders when necessary
-- Real-time order status updates
+- Live order queue showing all active orders
+- One-click buttons to Confirm, Start Preparing, Mark Ready, or Cancel orders
+- Color-coded order cards by status
 
 ### Admin Features
-- View inventory levels with low-stock alerts
-- Generate sales reports with revenue breakdown
-- Track transactions by payment method
-- Monitor completed orders
+- Full inventory table with low-stock warnings
+- Sales report with total revenue, transaction count, and breakdown by payment method
 
 ### Technical Features
+- **Spring Boot** web application with embedded Tomcat server
+- **REST API** backend with JSON responses
+- **Thymeleaf + HTML/CSS/JS** frontend — no framework needed
 - **4 Design Patterns**: Singleton, Observer, Factory Method, Strategy
 - **File-based persistence**: Orders and sales survive restarts
-- **Dockerized**: Runs in isolated containers
+- **Dockerized**: Runs in an isolated container
 - **Git version control**: Full commit history
-- **JUnit 5 testing**: 35 automated tests with 100% pass rate
+- **JUnit 5**: 35 automated tests, 100% pass rate
 
 ---
 
 ## 💻 System Requirements
 
-- **Java**: JDK 11 or higher
-- **Maven**: 3.6+ (for building from source)
-- **Docker**: 20.10+ (optional, for containerized deployment)
-- **Git**: 2.0+ (optional, for version control)
-- **Operating System**: Linux, macOS, or Windows
+| Requirement | Version |
+|-------------|---------|
+| Java JDK    | 17 or higher |
+| Maven       | 3.6 or higher |
+| Docker      | 20.10+ (optional) |
+| Git         | 2.0+ (optional) |
+| Browser     | Any modern browser (Chrome, Firefox, Edge) |
+| OS          | Linux, macOS, or Windows |
 
 ---
 
 ## 📥 Installation & Setup
 
-### Option 1: Download Pre-built JAR (Quickest)
-
-If a pre-built JAR is available:
+### Option 1: Clone from Git
 
 ```bash
-# Download the JAR file
-wget https://your-repo-url/gu-smart-cafeteria-1.0.0.jar
-
-# Run it
-java -jar gu-smart-cafeteria-1.0.0.jar
-```
-
-### Option 2: Clone and Build from Source
-
-```bash
-# 1. Clone the repository
 git clone https://github.com/your-username/GU_SmartCafeteria.git
 cd GU_SmartCafeteria
-
-# 2. Build the project
-mvn clean package -DskipTests
-
-# 3. Run the application
-java -jar target/gu-smart-cafeteria-1.0.0.jar
 ```
 
-### Option 3: Download as ZIP
+### Option 2: Download as ZIP
 
-1. Download the project ZIP from GitHub
-2. Extract it to your desired location
-3. Open a terminal in the extracted folder
-4. Run:
-   ```bash
-   mvn clean package -DskipTests
-   java -jar target/gu-smart-cafeteria-1.0.0.jar
-   ```
+1. Download and extract the project ZIP
+2. Open a terminal inside the extracted `GU_SmartCafeteria` folder
 
----
+### Build the project
 
-## 🚀 Running the Application
-
-### Standard Java Execution
+After cloning or extracting, run this once to compile and package:
 
 ```bash
-cd /path/to/GU_SmartCafeteria
-java -jar target/gu-smart-cafeteria-1.0.0.jar
+mvn clean package -DskipTests
 ```
 
-The application will:
-- Create a `data/` folder in the current directory
-- Load any previously saved orders and sales
-- Display the main menu
-
-### First-Time Startup
-
-On first run, you'll see:
-```
-╔══════════════════════════════════════════════════════════╗
-║     GREENFIELD UNIVERSITY — SMART CAFETERIA SYSTEM       ║
-║          Pre-Order & Inventory Management v1.0           ║
-╚══════════════════════════════════════════════════════════╝
-
-  ┌─────────────────────────────────┐
-  │           MAIN MENU             │
-  ├─────────────────────────────────┤
-  │  1. Customer Panel              │
-  │  2. Kitchen Panel               │
-  │  3. Admin Panel                 │
-  │  0. Exit                        │
-  └─────────────────────────────────┘
-  Enter choice:
-```
+This creates `target/gu-smart-cafeteria-1.0.0.jar`.
 
 ---
 
-## 📖 Using the Application
+## 🚀 Running the Web App
+
+### Step 1 — Start the server
+
+```bash
+cd /home/lance/Documents/GU_SmartCafeteria
+java -jar target/gu-smart-cafeteria-1.0.0.jar
+```
+
+You will see output like this in the terminal — this means it is running:
+
+```
+Tomcat started on port 8080 (http)
+Started CafeteriaWebApplication in 3.4 seconds
+```
+
+The terminal will stay open and appear "stuck" — that is normal. The server is running and waiting for requests. **Do not close the terminal.**
+
+### Step 2 — Open in your browser
+
+Open any browser and go to:
+
+```
+http://localhost:8080
+```
+
+You will see the GU Smart Cafeteria landing page.
+
+### Step 3 — Stop the server
+
+When you are done, go back to the terminal and press `Ctrl + C` to stop the server.
+
+---
+
+## 📖 Using the Web App
+
+The app has three panels accessible from the top navigation bar.
+
+---
 
 ### 1️⃣ Customer Panel
 
-**Place a Pre-Order:**
-1. Select `1. Customer Panel` → `2. Place Pre-Order`
-2. Enter your Student/Staff ID (e.g., `STU-001`)
-3. Choose order type: `1=Dine-In`, `2=Takeaway`, `3=Online`
-4. Browse the menu and enter item IDs (e.g., `M004` for Jollof Rice)
-5. Enter quantity for each item
-6. Type `done` when finished
-7. **Save your Order ID** — you'll need it to track and pay
+Click **Customer** in the navbar.
 
-**Track Your Order:**
-1. Select `1. Customer Panel` → `4. Track My Order`
-2. Enter your Order ID (e.g., `DI-20260514-1003`)
-3. See current status:
-   - ⏳ **PENDING** — Waiting for kitchen confirmation
-   - ✔ **CONFIRMED** — Kitchen will start preparing soon
-   - 🍳 **PREPARING** — Being cooked right now
-   - 🔔 **READY** — Ready for payment and collection
-   - ✅ **COMPLETED** — Paid and collected
+#### View Menu
+- Click the **Menu** tab to browse all available food items grouped by category with prices.
 
-**Pay for Your Order:**
-1. Select `1. Customer Panel` → `3. Pay for Order`
+#### Place a Pre-Order
+1. Click the **Place Order** tab
+2. Enter your Student/Staff ID (e.g. `STU-001`)
+3. Select order type: Dine-In, Takeaway, or Online
+4. Click **Add** on any item to add it to your cart
+5. Click **Add** again on the same item to increase quantity
+6. Click the 🗑 trash icon to remove an item from the cart
+7. Click **Place Order**
+8. A green box will appear with your **Order ID** — write it down, you need it to track and pay
+
+#### Track Your Order
+1. Click the **Track Order** tab
+2. Enter your Order ID (e.g. `DI-20260516-1003`)
+3. Click **Track**
+4. You will see your order details and a status timeline:
+   - **PENDING** — Received, waiting for kitchen
+   - **CONFIRMED** — Kitchen acknowledged your order
+   - **PREPARING** — Being cooked right now
+   - **READY** — Ready for payment and collection
+   - **COMPLETED** — Paid and done
+
+#### Pay for Your Order
+1. Click the **Pay** tab
 2. Enter your Order ID
-3. Order must be **READY** before payment is accepted
-4. Choose payment method:
-   - `1` = Cash (enter amount)
-   - `2` = Mobile Money (enter phone number)
-   - `3` = Card
-5. Receive your receipt
+3. Your order must be **READY** before payment is accepted
+4. Choose a payment method:
+   - **Cash** — enter the amount you are handing over
+   - **Mobile Money** — enter your phone number
+   - **Card** — payment is processed automatically
+5. Click **Confirm Payment**
+6. Your receipt will appear on screen
 
 ---
 
 ### 2️⃣ Kitchen Panel
 
-**View Pending Orders:**
-- Select `2. Kitchen Panel` → `1. View Pending Orders`
-- See all orders waiting for action
+Click **Kitchen** in the navbar.
 
-**Process Orders:**
-1. `2. Confirm Order` → Enter Order ID → Status becomes **CONFIRMED**
-2. `3. Start Preparing Order` → Enter Order ID → Status becomes **PREPARING**
-3. `4. Mark Order as Ready` → Enter Order ID → Status becomes **READY**
+- All active orders are displayed as cards, color-coded by status
+- Click **Refresh Orders** to reload the latest orders
+- Each card has action buttons depending on the current status:
 
-**Cancel an Order:**
-- Select `5. Cancel Order` → Enter Order ID
-- Note: Cannot cancel orders already being prepared
+| Current Status | Available Actions |
+|----------------|-------------------|
+| PENDING        | Confirm, Cancel   |
+| CONFIRMED      | Start Preparing, Cancel |
+| PREPARING      | Mark Ready        |
+| READY          | *(waiting for customer payment)* |
+
+- When you click an action button the order card updates immediately
 
 ---
 
 ### 3️⃣ Admin Panel
 
-**View Inventory:**
-- Select `3. Admin Panel` → `1. View Inventory`
-- See all stock levels
-- Low-stock items are flagged with `*** LOW STOCK ***`
+Click **Admin** in the navbar.
 
-**Sales Report:**
-- Select `3. Admin Panel` → `2. Sales Report`
-- View total revenue, transaction count
-- Revenue breakdown by payment method
-- All completed sales since first use
+#### Inventory
+- Click the **Inventory** tab
+- See all stock items with current quantity, unit, and reorder level
+- Items below their reorder level are flagged with **⚠ LOW STOCK** in red
+
+#### Sales Report
+- Click the **Sales Report** tab
+- See summary cards showing:
+  - Total revenue
+  - Number of transactions
+  - Revenue broken down by payment method
+- Full transaction table below with Order ID, customer, amount, payment method, and date
 
 ---
 
 ## 🐳 Docker Deployment
 
-### Build the Docker Image
+### Build the image
 
 ```bash
-cd /path/to/GU_SmartCafeteria
+cd /home/lance/Documents/GU_SmartCafeteria
 docker build -t gu-smart-cafeteria:1.0.0 .
 ```
 
-### Run with Docker (No Persistence)
+### Run the container
 
 ```bash
-docker run -it --rm gu-smart-cafeteria:1.0.0
+docker run -p 8080:8080 -v $(pwd)/data:/app/data gu-smart-cafeteria:1.0.0
 ```
 
-**Note:** Data is lost when the container stops.
+Then open **http://localhost:8080** in your browser.
 
-### Run with Docker (With Persistence)
-
-```bash
-docker run -it --rm -v $(pwd)/data:/app/data gu-smart-cafeteria:1.0.0
-```
-
-This mounts your local `data/` folder into the container so orders and sales persist between runs.
+- `-p 8080:8080` — maps port 8080 on your machine to port 8080 in the container
+- `-v $(pwd)/data:/app/data` — mounts your local `data/` folder so orders and sales persist after the container stops
 
 ### Using Docker Compose
 
 ```bash
-# Start the application
+# Build and start
 docker compose up --build
 
 # Stop and remove
 docker compose down
 ```
 
-**Important:** The interactive UI requires `-it` flag. Docker Compose in detached mode (`-d`) won't work well for this console-based app.
+Then open **http://localhost:8080**.
+
+> **Note:** Unlike the old console app, the web app does NOT need the `-it` flag because it is a web server, not an interactive terminal program.
 
 ---
 
 ## 🧪 Testing
 
-### Run All Tests
+### Run all tests
 
 ```bash
 mvn test
 ```
 
-**Expected Output:**
+### Expected output
+
 ```
 Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-### Test Coverage
+### Test classes
 
-- **TC-01**: Model Tests (7 tests)
-- **TC-02**: Singleton Pattern Tests (3 tests)
-- **TC-03**: Factory Pattern Tests (4 tests)
-- **TC-04**: Strategy Pattern Tests (5 tests)
-- **TC-05**: Observer Pattern Tests (3 tests)
-- **TC-06**: OrderService Tests (6 tests)
-- **TC-07**: MenuService Tests (5 tests)
-- **TC-08**: ReportService Tests (2 tests)
+| Test Class | Tests | What it covers |
+|------------|-------|----------------|
+| ModelTests | 7 | MenuItem, OrderItem, Order, InventoryItem |
+| SingletonTests | 3 | InventoryManager singleton behaviour |
+| FactoryTests | 4 | OrderFactory ID generation and types |
+| StrategyTests | 5 | Cash, Mobile Money, Card payment |
+| ObserverTests | 3 | OrderNotifier and observer notifications |
+| OrderServiceTests | 6 | Full order lifecycle and business rules |
+| MenuServiceTests | 5 | Menu loading, filtering, availability |
+| ReportServiceTests | 2 | Revenue accumulation and unpaid filtering |
 
 ---
 
@@ -291,81 +294,67 @@ BUILD SUCCESS
 ```
 GU_SmartCafeteria/
 ├── src/
-│   ├── main/java/com/gu/cafeteria/
-│   │   ├── models/              # Domain models (Order, MenuItem, User, etc.)
-│   │   ├── patterns/
-│   │   │   ├── singleton/       # InventoryManager (Singleton)
-│   │   │   ├── observer/        # OrderNotifier, Observers (Observer)
-│   │   │   ├── factory/         # OrderFactory (Factory Method)
-│   │   │   └── strategy/        # PaymentStrategy implementations (Strategy)
-│   │   ├── services/            # Business logic (OrderService, MenuService, etc.)
-│   │   ├── persistence/         # DataStore (CSV file persistence)
-│   │   ├── ui/                  # ConsoleUI (interactive terminal interface)
-│   │   └── Main.java            # Application entry point
-│   └── test/java/com/gu/cafeteria/
-│       └── CafeteriaSystemTest.java  # JUnit 5 test suite (35 tests)
-├── data/                        # Auto-created on first run
-│   ├── orders.csv               # Persisted orders
-│   └── sales.csv                # Persisted sales records
-├── Dockerfile                   # Multi-stage Docker build
-├── docker-compose.yml           # Docker Compose configuration
-├── pom.xml                      # Maven build configuration
-├── .gitignore                   # Git ignore rules
-└── README.md                    # This file
+│   ├── main/
+│   │   ├── java/com/gu/cafeteria/
+│   │   │   ├── models/              ← Domain models (Order, MenuItem, User, etc.)
+│   │   │   ├── patterns/
+│   │   │   │   ├── singleton/       ← InventoryManager
+│   │   │   │   ├── observer/        ← OrderNotifier, KitchenDisplay, etc.
+│   │   │   │   ├── factory/         ← OrderFactory
+│   │   │   │   └── strategy/        ← CashPayment, MobileMoneyPayment, CardPayment
+│   │   │   ├── services/            ← MenuService, OrderService, ReportService
+│   │   │   ├── persistence/         ← DataStore (CSV file persistence)
+│   │   │   ├── controller/          ← REST controllers (MenuController, OrderController, AdminController)
+│   │   │   ├── CafeteriaConfig.java ← Spring Boot bean wiring
+│   │   │   └── CafeteriaWebApplication.java ← Entry point
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── css/style.css    ← All styling
+│   │       │   └── js/app.js        ← All frontend logic
+│   │       ├── templates/
+│   │       │   └── index.html       ← Main page (Thymeleaf)
+│   │       └── application.properties
+│   └── test/
+│       └── java/com/gu/cafeteria/
+│           └── CafeteriaSystemTest.java  ← 35 JUnit 5 tests
+├── data/                            ← Auto-created on first run
+│   ├── orders.csv                   ← Saved orders
+│   └── sales.csv                    ← Saved sales records
+├── Dockerfile                       ← Multi-stage Docker build
+├── docker-compose.yml
+├── pom.xml                          ← Spring Boot Maven build
+├── .gitignore
+└── README.md
 ```
 
 ---
 
 ## 🎨 Design Patterns
 
-### 1. Singleton Pattern
-**Class:** `InventoryManager`
-
-**Purpose:** Ensures only ONE shared inventory state exists across the entire application. Multiple instances would cause stock inconsistencies.
-
-**Implementation:**
+### 1. Singleton — `InventoryManager`
+Ensures only one shared inventory state exists across the entire application. All services read and write the same stock data.
 ```java
 InventoryManager inventory = InventoryManager.getInstance();
 ```
 
----
-
-### 2. Observer Pattern
-**Classes:** `OrderNotifier` (Subject), `KitchenDisplay`, `CustomerNotification`, `LowStockAlert` (Observers)
-
-**Purpose:** Automatically notifies all interested parties (kitchen screen, customer SMS, stock alerts) whenever an order status changes — no tight coupling between components.
-
-**Implementation:**
+### 2. Observer — `OrderNotifier`
+Automatically notifies the kitchen display, customer, and stock alert system whenever an order status changes — with no tight coupling between components.
 ```java
-OrderNotifier notifier = new OrderNotifier();
 notifier.addObserver(new KitchenDisplay());
 notifier.addObserver(new CustomerNotification());
-notifier.notifyObservers(order);  // All observers are updated
+notifier.notifyObservers(order);
 ```
 
----
-
-### 3. Factory Method Pattern
-**Class:** `OrderFactory`
-
-**Purpose:** Centralizes order creation with auto-generated unique IDs. Clients never call `new Order(...)` directly. New order types can be added without changing existing code.
-
-**Implementation:**
+### 3. Factory Method — `OrderFactory`
+Centralises order creation with auto-generated unique IDs. Callers never use `new Order(...)` directly.
 ```java
 Order order = OrderFactory.createDineInOrder("STU-001");
 Order order = OrderFactory.createTakeawayOrder("STU-002");
 Order order = OrderFactory.createOnlineOrder("STU-003");
 ```
 
----
-
-### 4. Strategy Pattern
-**Interface:** `PaymentStrategy`  
-**Implementations:** `CashPayment`, `MobileMoneyPayment`, `CardPayment`
-
-**Purpose:** Payment algorithms are pluggable at runtime. Adding a new payment method (e.g., cryptocurrency) requires zero changes to `OrderService`.
-
-**Implementation:**
+### 4. Strategy — `PaymentStrategy`
+Payment algorithms are swapped in at runtime. Adding a new payment method requires zero changes to `OrderService`.
 ```java
 PaymentStrategy strategy = new MobileMoneyPayment("0244001001");
 orderService.processPayment(orderId, strategy, amount);
@@ -375,147 +364,76 @@ orderService.processPayment(orderId, strategy, amount);
 
 ## 💾 Data Persistence
 
-### How It Works
+All data is saved to the `data/` folder automatically:
 
-All orders and sales are saved to CSV files in the `data/` directory:
+| File | What it stores |
+|------|----------------|
+| `data/orders.csv` | Every order — written on placement, updated on every status change |
+| `data/sales.csv` | Every completed paid sale — appended immediately |
 
-- **`data/orders.csv`** — Every order is written immediately when placed, and updated on every status/payment change
-- **`data/sales.csv`** — Every completed paid sale is appended
-
-### CSV Format
-
-**orders.csv:**
-```
-orderId|customerId|type|status|paid|paymentMethod|itemId:qty;itemId:qty...
-DI-20260514-1003|STU-001|DINE_IN|COMPLETED|true|Cash|M004:1;M009:2
-```
-
-**sales.csv:**
-```
-orderId|customerId|amount|paymentMethod
-DI-20260514-1003|STU-001|37.00|Cash
-```
-
-### Persistence Guarantees
-
-- ✅ Orders survive application restarts
-- ✅ Sales reports accumulate across all sessions
-- ✅ Track orders from previous sessions
-- ✅ No data loss on unexpected shutdown (writes are immediate)
+Data survives restarts, so orders placed in one session can be tracked and paid in the next.
 
 ---
 
 ## 🔧 Version Control
 
-### Git Repository
-
-The project uses Git for version control. View commit history:
-
 ```bash
+# View full commit history
 git log --oneline
-```
 
-**Key Commits:**
-- Initial commit with all 4 phases (OO Design, Prototype, Docker, Tests)
-- Added file persistence for orders and sales
-- Split UI into Customer/Kitchen/Admin panels
-- Fixed test isolation with temp DataStore
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/your-username/GU_SmartCafeteria.git
-cd GU_SmartCafeteria
+# Check current status
+git status
 ```
 
 ---
 
 ## 🛠️ Troubleshooting
 
-### Issue: "Cannot find or load main class"
-**Solution:** Rebuild the JAR:
-```bash
-mvn clean package -DskipTests
-```
-
-### Issue: Tests fail with "expected: <0> but was: <4>"
-**Solution:** Old test data in `data/` folder. Delete it:
-```bash
-rm -rf data/
-mvn clean test
-```
-
-### Issue: Docker container starts but freezes
-**Solution:** Always use `-it` flag for interactive mode:
-```bash
-docker run -it --rm gu-smart-cafeteria:1.0.0
-```
-
-### Issue: Data not persisting in Docker
-**Solution:** Mount a volume:
-```bash
-docker run -it --rm -v $(pwd)/data:/app/data gu-smart-cafeteria:1.0.0
-```
+| Problem | Solution |
+|---------|----------|
+| `mvn` not found | Install Maven: `sudo apt install maven` |
+| `java` not found | Install Java 17: `sudo apt install openjdk-17-jdk` |
+| Port 8080 already in use | Stop the other process or change port in `application.properties`: `server.port=9090` |
+| Browser shows "This site can't be reached" | Make sure the terminal is still running — do not close it |
+| Old data causing issues | Delete the data folder: `rm -rf data/` then restart |
+| Docker image not found | Make sure you ran `docker build` from inside the `GU_SmartCafeteria` folder |
 
 ---
 
 ## 📞 Support
 
-For issues, questions, or contributions:
-
 - **Email:** gu-cafeteria@greenfield.edu
-- **GitHub Issues:** [Create an issue](https://github.com/your-username/GU_SmartCafeteria/issues)
-- **Documentation:** See `docs/` folder for UML diagrams and test plan
-
----
-
-## 📄 License
-
-This project is developed as a school project for Greenfield University.
-
-**Academic Use Only** — Not licensed for commercial use.
-
----
-
-## 👥 Contributors
-
-- **GU Cafeteria Dev Team**
-- Greenfield University Computer Science Department
+- **GitHub Issues:** https://github.com/your-username/GU_SmartCafeteria/issues
 
 ---
 
 ## 🎓 Academic Context
 
-This project fulfills the requirements for:
+| Phase | Content |
+|-------|---------|
+| Phase 1 | System Analysis & OO Design — Use Case, Class, Activity, Sequence, Component Diagrams |
+| Phase 2 | Software Prototype with 4 Design Patterns — Singleton, Observer, Factory, Strategy |
+| Phase 3 | Dockerization & Git Version Control |
+| Phase 4 | Test Plan & JUnit 5 Test Suite (35 tests) |
 
-- **Phase 1:** System Analysis & OO Design (Use Case, Class, Activity, Sequence, Component Diagrams)
-- **Phase 2:** Software Prototype with Design Patterns (Singleton, Observer, Factory, Strategy)
-- **Phase 3:** Dockerization & Version Control (Git)
-- **Phase 4:** Test Plan & JUnit 5 Test Suite (35 automated tests)
-
-**Programming Standards:** Follows Google Java Style Guide
+**Programming Standards:** Google Java Style Guide
 
 ---
 
-## 🚀 Quick Start Summary
+## 🚀 Quick Start
 
 ```bash
-# 1. Clone or download the project
-git clone https://github.com/your-username/GU_SmartCafeteria.git
-cd GU_SmartCafeteria
+# 1. Go to the project folder
+cd /home/lance/Documents/GU_SmartCafeteria
 
-# 2. Build
+# 2. Build (only needed once, or after code changes)
 mvn clean package -DskipTests
 
-# 3. Run
+# 3. Start the server
 java -jar target/gu-smart-cafeteria-1.0.0.jar
 
-# 4. Use the app
-# - Customer Panel: Place orders, track status, pay
-# - Kitchen Panel: Confirm, prepare, mark ready
-# - Admin Panel: View inventory and sales reports
+# 4. Open your browser and go to:
+#    http://localhost:8080
 ```
-
----
 
 **Enjoy using the GU Smart Cafeteria System! 🍽️**
