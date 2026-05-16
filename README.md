@@ -18,7 +18,6 @@
 - [Design Patterns](#design-patterns)
 - [Data Persistence](#data-persistence)
 - [Version Control](#version-control)
-- [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -83,18 +82,21 @@ This system solves all of these problems by digitizing the entire cafeteria work
 ### Option 1: Clone from Git
 
 ```bash
-git clone https://github.com/your-username/GU_SmartCafeteria.git
-cd GU_SmartCafeteria
+git clone https://github.com/Lance-7-1-2/Smart-Cafeteria-Pre-Order-and-Inventory-System.git
 ```
+
+Then navigate to the folder where it was downloaded.
 
 ### Option 2: Download as ZIP
 
-1. Download and extract the project ZIP
-2. Open a terminal inside the extracted `GU_SmartCafeteria` folder
+1. Go to https://github.com/Lance-7-1-2/Smart-Cafeteria-Pre-Order-and-Inventory-System
+2. Click the green **Code** button and select **Download ZIP**
+3. Extract the ZIP file
+4. Navigate to the extracted folder
 
 ### Build the project
 
-After cloning or extracting, run this once to compile and package:
+Once inside the project folder, run this once to compile and package:
 
 ```bash
 mvn clean package -DskipTests
@@ -108,8 +110,9 @@ This creates `target/gu-smart-cafeteria-1.0.0.jar`.
 
 ### Step 1 — Start the server
 
+Navigate to the project folder and run:
+
 ```bash
-cd /home/lance/Documents/GU_SmartCafeteria
 java -jar target/gu-smart-cafeteria-1.0.0.jar
 ```
 
@@ -227,8 +230,9 @@ Click **Admin** in the navbar.
 
 ### Build the image
 
+Navigate to the project folder and run:
+
 ```bash
-cd /home/lance/Documents/GU_SmartCafeteria
 docker build -t gu-smart-cafeteria:1.0.0 .
 ```
 
@@ -255,13 +259,15 @@ docker compose down
 
 Then open **http://localhost:8080**.
 
-> **Note:** Unlike the old console app, the web app does NOT need the `-it` flag because it is a web server, not an interactive terminal program.
+> **Note:** The web app does NOT need the `-it` flag because it is a web server, not an interactive terminal program.
 
 ---
 
 ## 🧪 Testing
 
 ### Run all tests
+
+Navigate to the project folder and run:
 
 ```bash
 mvn test
@@ -377,63 +383,12 @@ Data survives restarts, so orders placed in one session can be tracked and paid 
 
 ## 🔧 Version Control
 
+The project uses Git for version control. To view the full commit history navigate to the project folder and run:
+
 ```bash
-# View full commit history
 git log --oneline
-
-# Check current status
-git status
 ```
 
 ---
-
-## 🛠️ Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| `mvn` not found | Install Maven: `sudo apt install maven` |
-| `java` not found | Install Java 17: `sudo apt install openjdk-17-jdk` |
-| Port 8080 already in use | Stop the other process or change port in `application.properties`: `server.port=9090` |
-| Browser shows "This site can't be reached" | Make sure the terminal is still running — do not close it |
-| Old data causing issues | Delete the data folder: `rm -rf data/` then restart |
-| Docker image not found | Make sure you ran `docker build` from inside the `GU_SmartCafeteria` folder |
-
----
-
-## 📞 Support
-
-- **Email:** gu-cafeteria@greenfield.edu
-- **GitHub Issues:** https://github.com/your-username/GU_SmartCafeteria/issues
-
----
-
-## 🎓 Academic Context
-
-| Phase | Content |
-|-------|---------|
-| Phase 1 | System Analysis & OO Design — Use Case, Class, Activity, Sequence, Component Diagrams |
-| Phase 2 | Software Prototype with 4 Design Patterns — Singleton, Observer, Factory, Strategy |
-| Phase 3 | Dockerization & Git Version Control |
-| Phase 4 | Test Plan & JUnit 5 Test Suite (35 tests) |
-
-**Programming Standards:** Google Java Style Guide
-
----
-
-## 🚀 Quick Start
-
-```bash
-# 1. Go to the project folder
-cd /home/lance/Documents/GU_SmartCafeteria
-
-# 2. Build (only needed once, or after code changes)
-mvn clean package -DskipTests
-
-# 3. Start the server
-java -jar target/gu-smart-cafeteria-1.0.0.jar
-
-# 4. Open your browser and go to:
-#    http://localhost:8080
-```
 
 **Enjoy using the GU Smart Cafeteria System! 🍽️**
